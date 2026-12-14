@@ -14,7 +14,12 @@ def main() -> None:
 
 
 @main.command()
-@click.option("--uri", default="mongodb://localhost:27017", show_default=True, help="MongoDB connection URI")
+@click.option(
+    "--uri",
+    default="mongodb://localhost:27017",
+    show_default=True,
+    help="MongoDB connection URI",
+)
 @click.option("--db", "db_name", required=True, help="Name of the database to backup")
 @click.option(
     "--output",
@@ -30,7 +35,12 @@ def backup(uri: str, db_name: str, output: str | None) -> None:
 
 
 @main.command()
-@click.option("--uri", default="mongodb://localhost:27017", show_default=True, help="MongoDB connection URI")
+@click.option(
+    "--uri",
+    default="mongodb://localhost:27017",
+    show_default=True,
+    help="MongoDB connection URI",
+)
 @click.option("--input", "input_path", required=True, help="Path to the backup zip file")
 @click.option("--db", "db_name", default=None, help="Target database name (prompted if omitted)")
 def restore(uri: str, input_path: str, db_name: str | None) -> None:
